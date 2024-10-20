@@ -10,7 +10,7 @@ export default authMiddleware({
   // authentication information:
   // ignoredRoutes: ['/no-auth-in-this-route'],
 
-  publicRoutes:["/","/api/videoupload"]
+  publicRoutes:["/","/api/videoupload","/api/webhooks/clerk"]
 });
  
 export const config = {

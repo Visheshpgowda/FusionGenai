@@ -51,13 +51,15 @@ const SettingsPage = () => {
             <User className="w-10 h-10 text-blue-500" />
             <div>
               <h2 className="text-xl font-bold text-gray-700">Your Profile</h2>
-              <Link href="/profile-edit" className="text-sm text-gray-500" >
+              <Link href={"/profile-edit"} className="text-sm text-gray-500" >
         Edit your profile details.
       </Link>
             </div>
           </div>
-          <button className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">
-            Edit Profile
+          <button  className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">
+          <Link href={"/profile-edit"}  >
+        Edit your profile details.
+           </Link>
           </button>
         </div>
 

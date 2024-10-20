@@ -41,14 +41,14 @@ const ProfileEditPage = () => {
 
         <div className="space-y-4">
           <div className="flex flex-col">
-            <label className="text-gray-600" htmlFor="name">Name</label>
+            <label className="text-white-600" htmlFor="name">Name</label>
             <input
               type="text"
               id="name"
               name="name"
               value={profile.name}
               onChange={handleInputChange}
-              className="mt-1 p-2 border border-gray-300 rounded"
+              className="mt-1 p-2 border border-gray-300 rounded text-white"
             />
           </div>
 
@@ -60,7 +60,7 @@ const ProfileEditPage = () => {
               name="email"
               value={profile.email}
               onChange={handleInputChange}
-              className="mt-1 p-2 border border-gray-300 rounded"
+              className="mt-1 p-2 border border-gray-300 rounded text-white"
             />
           </div>
 
@@ -72,7 +72,7 @@ const ProfileEditPage = () => {
               name="phone"
               value={profile.phone}
               onChange={handleInputChange}
-              className="mt-1 p-2 border border-gray-300 rounded"
+              className="mt-1 p-2 border border-gray-300 rounded text-white"
             />
           </div>
 

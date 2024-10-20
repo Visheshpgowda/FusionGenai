@@ -1,27 +1,68 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
-//model defintion
 
-model Video{
-  id String @id @default(cuid())
-  title String 
-  description String?
-  publicId String
-  originalSize String
+// Video model
+model Video {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  title          String
+  description    String?
+  publicId       String
+  originalSize   String
   compressedSize String
-  duration Float
+  duration       Float
   createdAt      DateTime @default(now())
-  updatedat DateTime @updatedAt
+  updatedAt      DateTime @updatedAt
+}
+
+// User model with Clerk ID integration
+model Transaction {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt DateTime @default(now())
+  stripeId  String   @unique
+  amount    Float
+  plan      String?
+  credits   Int?
+  buyer     User?    @relation(fields: [buyerId], references: [id])
+  buyerId   String?  @db.ObjectId
+}
+
+// User model for relation
+model User {
+  id            String         @id @default(auto()) @map("_id") @db.ObjectId
+  clerkId       String         @unique
+  email         String         @unique
+  username      String         @unique
+  photo         String
+  firstName     String?
+  lastName      String?
+  planId        String         @default("1")
+  creditBalance String         @default("10")
+  Images        Image[]
+  transactions  Transaction[]  // Relation to Transaction
+}
+
+// Image model
+model Image {
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+  title               String
+  transformationType  String
+  publicId            String
+  secureUrl           String
+  width               Int
+  height              Int
+  config              Json
+  transformationUrl   String
+  aspectRatio         String
+  color               String
+  prompt              String
+  author              User     @relation(fields: [authorId], references: [id])
+  authorId            String   @db.ObjectId
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 }

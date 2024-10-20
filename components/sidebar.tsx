@@ -53,6 +53,7 @@ const routes=[
       {
         label: 'Video-upload',
         icon: UploadIcon,
+        color: "text-grey-700",
         href: '/video-upload',
       },
       {
@@ -82,7 +83,7 @@ const Sidebar=()=>
             <Image fill alt="Logo" src="/logo.png" />
           </div>
           <h1 className={cn("text-2xl font-bold", poppins.className)}>
-            Genius
+            FusionGenAi
           </h1>
         </Link>
         <div className="space-y-1">

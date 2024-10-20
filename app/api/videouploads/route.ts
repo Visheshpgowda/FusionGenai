@@ -18,6 +18,12 @@ interface CloudinaryUploadResult {
     [key: string]: any;
 }
 
+interface VideoUploadData {
+    title: string;
+    description: string;
+    originalSize: string;
+}
+
 export async function POST(request: NextRequest) {
     try {
         const { userId } = auth();
@@ -25,11 +31,13 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
         
-        if (
-            !process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ||
-            !process.env.CLOUDINARY_API_KEY ||
-            !process.env.CLOUDINARY_API_SECRET
-        ) {
+        const requiredEnvVars = [
+            process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
+            process.env.CLOUDINARY_API_KEY,
+            process.env.CLOUDINARY_API_SECRET,
+        ];
+        
+        if (requiredEnvVars.includes(undefined)) {
             return NextResponse.json({ error: "Cloudinary configuration is missing" }, { status: 500 });
         }
 
@@ -74,18 +82,17 @@ export async function POST(request: NextRequest) {
                 title,
                 description,
                 publicId: result.public_id,
-                originalSize: originalSize,
+                originalSize,
                 compressedSize: String(result.bytes),
                 duration: result.duration || 0,
             }
-           
         });
 
         return NextResponse.json(video);
     } catch (error) {
         console.log("Upload video failed", error);
         return NextResponse.json({ error: "Error uploading file" }, { status: 500 });
-    }finally{
+    } finally {
         await prisma.$disconnect();
     }
 }
