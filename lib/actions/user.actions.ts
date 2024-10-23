@@ -12,7 +12,7 @@ export async function createUser(user: CreateUserParams) {
     const newUser = await prisma.user.create({
       data: user,
     });
-
+    console.log(newUser)
     return newUser; // No need to parse; Prisma returns a plain object
   } catch (error) {
     handleError(error);

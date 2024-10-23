@@ -1,25 +1,31 @@
-import { authMiddleware } from "@clerk/nextjs";
- 
-// See https://clerk.com/docs/references/nextjs/auth-middleware
-// for more information about configuring your Middleware
- 
-export default authMiddleware({
-  // Allow signed out users to access the specified routes:
-  // publicRoutes: ['/anyone-can-visit-this-route'],
-  // Prevent the specified routes from accessing
-  // authentication information:
-  // ignoredRoutes: ['/no-auth-in-this-route'],
+import { NextRequest, NextResponse } from 'next/server';
 
-  publicRoutes:["/","/api/videoupload","/api/webhooks/clerk"]
-});
- 
-export const config = {
-  matcher: [
-    // Exclude files with a "." followed by an extension, which are typically static files.
-    // Exclude files in the _next directory, which are Next.js internals.
- 
-    "/((?!.+\\.[\\w]+$|_next).*)",
-    // Re-include any files in the api or trpc folders that might have an extension
-    "/(api|trpc)(.*)"
-  ]
-};
+export function middleware(req: NextRequest) {
+  const basicAuth = req.headers.get('authorization');
+
+  const USERNAME = process.env.AUTH_USERNAME;
+  const PASSWORD = process.env.AUTH_PASSWORD;
+
+  if (!basicAuth) {
+    return new NextResponse('Unauthorized', {
+      status: 401,
+      headers: {
+        'WWW-Authenticate': 'Basic realm="Secure Area"',
+      },
+    });
+  }
+
+  const authValue = basicAuth.split(' ')[1];
+  const [user, pass] = Buffer.from(authValue, 'base64').toString().split(':');
+
+  if (user === USERNAME && pass === PASSWORD) {
+    return NextResponse.next(); // Allow request
+  }
+
+  return new NextResponse('Unauthorized', {
+    status: 401,
+    headers: {
+      'WWW-Authenticate': 'Basic realm="Secure Area"',
+    },
+  });
+}
