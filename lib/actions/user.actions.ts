@@ -1,19 +1,24 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
- // Adjust the path to where your Prisma Client is initialized
-import { handleError } from "../utils";
 import { PrismaClient } from '@prisma/client';
-import { CreateUserParams, UpdateUserParams} from "../../types/index.d"
+import { handleError } from "../utils";
+import { CreateUserParams, UpdateUserParams } from "../../types/index.d";
+
+// Singleton Prisma Client Instance
+const prisma = new PrismaClient();
+
+
 // CREATE
-const prisma=new PrismaClient()
 export async function createUser(user: CreateUserParams) {
   try {
+    console.log("API endpoint reached for createUser");
+
     const newUser = await prisma.user.create({
       data: user,
     });
-    console.log(newUser)
-    return newUser; // No need to parse; Prisma returns a plain object
+    console.log(newUser);
+    return newUser;
   } catch (error) {
     handleError(error);
   }
@@ -30,7 +35,7 @@ export async function getUserById(userId: string) {
 
     if (!user) throw new Error("User not found");
 
-    return user; // No need to parse; Prisma returns a plain object
+    return user;
   } catch (error) {
     handleError(error);
   }
@@ -46,7 +51,7 @@ export async function updateUser(clerkId: string, user: UpdateUserParams) {
       data: user,
     });
 
-    return updatedUser; // No need to parse; Prisma returns a plain object
+    return updatedUser;
   } catch (error) {
     handleError(error);
   }
@@ -61,11 +66,8 @@ export async function deleteUser(clerkId: string) {
       },
     });
 
-    if (!userToDelete) {
-      throw new Error("User not found");
-    }
+    if (!userToDelete) throw new Error("User not found");
 
-    // Delete user
     const deletedUser = await prisma.user.delete({
       where: {
         clerkId,
@@ -74,27 +76,27 @@ export async function deleteUser(clerkId: string) {
 
     revalidatePath("/");
 
-    return deletedUser; // No need to parse; Prisma returns a plain object
+    return deletedUser;
   } catch (error) {
     handleError(error);
   }
 }
 
-// // // USE CREDITS
+// // UPDATE CREDITS
 // export async function updateCredits(userId: string, creditFee: number) {
 //   try {
 //     const updatedUserCredits = await prisma.user.update({
 //       where: {
-//         id: userId, // Assuming you want to update by user ID
+//         id: userId,
 //       },
 //       data: {
 //         creditBalance: {
-//           increment: creditFee, // Increment the credit balance
+//           increment: creditFee,
 //         },
 //       },
 //     });
 
-//     return updatedUserCredits; // No need to parse; Prisma returns a plain object
+//     return updatedUserCredits;
 //   } catch (error) {
 //     handleError(error);
 //   }

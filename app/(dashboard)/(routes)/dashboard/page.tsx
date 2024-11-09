@@ -3,7 +3,13 @@ import { ArrowRight, Code2Icon, CodeIcon, ImageIcon, Music, UploadIcon, VideoIco
 import { cn } from "@/lib/utils";
 import { MessageSquare } from "lucide-react";
 import { useRouter } from "next/navigation";
-
+// import ImageIcon2 from "/assets/icons/image.svg";
+// import StarsIcon from "/assets/icons/stars.svg";
+// import ScanIcon from "/assets/icons/scan.svg";
+// import FilterIcon from "/assets/icons/filter.svg";
+// import CameraIcon from "/assets/icons/camera.svg";
+// import ProfileIcon from "/assets/icons/profile.svg";
+// import BagIcon from "/assets/icons/bag.svg";
 const tools = [
   {
     label: "Conversation",
@@ -61,6 +67,48 @@ const tools = [
     bgColor: "bg-white-700/10",
     href: "/videos"
   },
+  {
+    label: "Image Restore",
+    href: "/transformations/add/restore",
+    icon: "/assets/icons/image.svg",
+    bgColor: "bg-blue-200", // Background color
+  },
+  {
+    label: "Generative Fill",
+    href: "/transformations/add/fill",
+    icon: "/assets/icons/stars.svg",
+    bgColor: "bg-yellow-200", // Background color
+  },
+  {
+    label: "Object Remove",
+    href: "/transformations/add/remove",
+    icon: "/assets/icons/scan.svg",
+    bgColor: "bg-red-200", // Background color
+  },
+  {
+    label: "Object Recolor",
+    href: "/transformations/add/recolor",
+    icon: "/assets/icons/filter.svg",
+    bgColor: "bg-green-200", // Background color
+  },
+  {
+    label: "Background Remove",
+    href: "/transformations/add/removeBackground",
+    icon: "/assets/icons/camera.svg",
+    bgColor: "bg-purple-200", // Background color
+  },
+  {
+    label: "Profile",
+    href: "/profile-edit",
+    icon: "/assets/icons/profile.svg",
+    bgColor: "bg-pink-200", // Background color
+  },
+  {
+    label: "Buy Credits",
+    href: "/credits",
+    icon: "/assets/icons/bag.svg",
+    bgColor: "bg-orange-200", // Background color
+  }
 ];
 
 const DashboardPage = () => {
@@ -80,23 +128,27 @@ const DashboardPage = () => {
 
       {/* Tools Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 px-4 md:px-20 lg:px-32 space-y-4 h-[60vh] overflow-y-auto">
-        {tools.map((tool) => (
-          <div
-            key={tool.href}
-            onClick={() => router.push(tool.href)}
-            className="p-4 border-black/5 flex items-center justify-between hover:shadow-lg hover:scale-105 hover:bg-gradient-to-r from-indigo-50 to-white transition cursor-pointer rounded-lg"
-          >
-            <div className="flex items-center gap-x-4">
-              <div className={cn("p-3 w-fit rounded-full shadow-sm", tool.bgColor)}>
-                <tool.icon className={cn("w-8 h-8", tool.color)} />
-              </div>
-              <div className="font-semibold">
-                {tool.label}
-              </div>
-            </div>
-            <ArrowRight className="w-5 h-5" />
-          </div>
-        ))}
+      {tools.map((tool) => (
+  <div
+    key={tool.href}
+    onClick={() => router.push(tool.href)}
+    className="p-4 border-black/5 flex items-center justify-between hover:shadow-lg hover:scale-105 hover:bg-gradient-to-r from-indigo-50 to-white transition cursor-pointer rounded-lg"
+  >
+    <div className="flex items-center gap-x-4">
+      <div className={cn("p-3 w-fit rounded-full shadow-sm", tool.bgColor)}>
+        {typeof tool.icon === "string" ? (
+          <img src={tool.icon} alt={tool.label} className="w-8 h-8" />
+        ) : (
+          <tool.icon className={cn("w-8 h-8", tool.color)} />
+        )}
+      </div>
+      <div className="font-semibold">
+        {tool.label}
+      </div>
+    </div>
+    <ArrowRight className="w-5 h-5" />
+  </div>
+))}
       </div>
 
       {/* Call to Action Button */}
