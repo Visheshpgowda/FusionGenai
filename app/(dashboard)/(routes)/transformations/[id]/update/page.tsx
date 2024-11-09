@@ -1,6 +1,17 @@
+// import React from 'react'
+
+// function Updateimage() {
+//   return (
+//     <div>
+      
+//     </div>
+//   )
+// }
+
+// export default Updateimage
 import React from 'react'
 
-function Updateimage() {
+function page() {
   return (
     <div>
       
@@ -8,4 +19,4 @@ function Updateimage() {
   )
 }
 
-export default Updateimage
+export default page

@@ -1,5 +1,15 @@
 /* eslint-disable no-unused-vars */
-
+export interface Video {
+  id: string
+  title: string
+  description: string
+  publicId: string
+  originalSize: number
+  compressedSize: number
+  duration: number
+  createdAt: Date
+  updatedAt: Date
+}
 // ====== USER PARAMS
 export interface CreateUserParams {
   clerkId: string;

@@ -19,7 +19,9 @@ interface CloudinaryUploadResult {
 }
 
 export async function POST(request: NextRequest) {
-    const { userId } = auth();
+    const { userId, redirectToSignIn } = await auth()
+
+  if (!userId) return redirectToSignIn()
 
     if (!userId) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

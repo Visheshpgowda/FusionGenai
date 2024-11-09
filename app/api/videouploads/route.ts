@@ -26,7 +26,9 @@ interface VideoUploadData {
 
 export async function POST(request: NextRequest) {
     try {
-        const { userId } = auth();
+        const { userId, redirectToSignIn } = await auth()
+
+  if (!userId) return redirectToSignIn()
         if (!userId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }

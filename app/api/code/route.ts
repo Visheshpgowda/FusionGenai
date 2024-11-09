@@ -1,4 +1,4 @@
-import { auth } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { ChatCompletionMessageParam } from "openai/resources/index.mjs";
@@ -68,10 +68,10 @@ export  async function POST(req: Request) {
 
   try {
     // Replace auth() with your actual authentication logic
-    const { userId } = auth();
-    if (!userId) {
-      return new NextResponse("Unauthorized", { status: 401 });
-    }
+    
+    const { userId, redirectToSignIn } = await auth()
+
+  if (!userId) return redirectToSignIn()
 
     if (!process.env.GEMINI_API_KEY) {
       return new NextResponse("OpenAI API Key not configured.", { status: 500 });

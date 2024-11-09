@@ -1,4 +1,4 @@
-import { auth } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { GoogleGenerativeAI } from '@google/generative-ai';
@@ -63,7 +63,9 @@ export async function POST(req: Request) {
 
   try {
    
-    const { userId } = auth();
+    const { userId, redirectToSignIn } = await auth()
+
+    if (!userId) return redirectToSignIn()
     if (!userId) {
       return new NextResponse('Unauthorized', { status: 401 });
     }
