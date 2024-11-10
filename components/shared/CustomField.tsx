@@ -1,5 +1,5 @@
 import React from "react";
-import { Control } from "react-hook-form";
+import { Control, FieldPath, FieldValues } from "react-hook-form";
 import { z } from "zod";
 
 import {
@@ -12,21 +12,21 @@ import {
 
 import { formSchema } from "./TransformationForm";
 
-type CustomFieldProps = {
-  control: Control<z.infer<typeof formSchema>>;  // No change here
+type CustomFieldProps<T extends FieldValues> = {
+  control: Control<T>;  // No change here
   render: (props: { field: any }) => React.ReactNode;
-  name: keyof z.infer<typeof formSchema>;
+  name: FieldPath<T>;
   formLabel?: string;
   className?: string;
 };
 
-export const CustomField = ({
+export const CustomField = <T extends FieldValues>({
   control,
   render,
   name,
   formLabel,
   className,
-}: CustomFieldProps) => {
+}: CustomFieldProps<T>) => {
   return (
     <FormField
       control={control}
