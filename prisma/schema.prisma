@@ -39,8 +39,8 @@ model User {
   email         String         @unique
   username      String         @unique
   photo         String
-  firstName     String?
-  lastName      String?
+  firstName     String
+  lastName      String
   planId        String         @default("1")
   creditBalance String         @default("10")
   Images        Image[]
