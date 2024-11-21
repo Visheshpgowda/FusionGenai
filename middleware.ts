@@ -12,6 +12,12 @@ export const config = {
   ],
 }
 
+
+
+
+
+
+
 // export function middleware(req: NextRequest) {
 //   const basicAuth = req.headers.get('authorization');
 
