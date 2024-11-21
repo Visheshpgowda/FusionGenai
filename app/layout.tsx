@@ -5,6 +5,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import { ToasterProvider } from "@/components/toaster-provider";
 import { CrispProvider } from "@/components/crisp-provider";
 import { cn } from "@/lib/utils";
+import { Toaster } from "@/components/ui/toaster";
 const IBM_PLEX = IBM_Plex_Sans({ subsets: ["latin"] ,
                               weight:['400','500','600','700'],
                               variable:'--font-ibm-plex'
@@ -26,7 +27,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={cn("font-IBMPlex antialiased",IBM_PLEX.variable)}>{children}</body>
     </html>
+  
     </ClerkProvider>
+    
   );
 }
 ``

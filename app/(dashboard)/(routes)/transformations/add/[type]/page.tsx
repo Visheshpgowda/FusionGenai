@@ -11,11 +11,11 @@ import { redirect } from 'next/navigation';
 
 const AddTransformationPage = async ({ params: { type } }: SearchParamProps) => {
   const { userId, redirectToSignIn } = await auth()
-
+  
   if (!userId) return redirectToSignIn()
 
   const user = await getUserById(userId);  // Pass the string userId to getUserById
-
+  console.log(user)
   if (!user) {
     redirect('/sign-in');  // Redirect if the user is not found in the database
     return null;  // Return null to stop execution if redirected
@@ -24,17 +24,18 @@ const AddTransformationPage = async ({ params: { type } }: SearchParamProps) => 
   const transformation = transformationTypes[type];
 
   return (
-    <div>
-      <Header title={transformation.title} subtitle={transformation.subTitle} />
-      <section className="mt-10">
-        <ProfileForm
-          action="Add"
-          userId={user.id}  // Pass the user's id (ensure this is a string)
-          type={transformation.type as TransformationTypeKey}
-          creditBalance={user.creditBalance}
-        />
-      </section>
-    </div>
+    <div className="p-10"> {/* Adds padding to all four sides */}
+  <Header title={transformation.title} subtitle={transformation.subTitle} />
+  <section className="mt-10">
+    <ProfileForm
+      action="Add"
+      userId={user.id} // Pass the user's id (ensure this is a string)
+      type={transformation.type as TransformationTypeKey}
+      creditBalance={user.creditBalance}
+    />
+  </section>
+</div>
+
   );
 }
 

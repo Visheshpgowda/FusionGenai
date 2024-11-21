@@ -42,7 +42,7 @@ model User {
   firstName     String
   lastName      String
   planId        String         @default("1")
-  creditBalance String         @default("10")
+  creditBalance Int           @default(10)
   Images        Image[]
   transactions  Transaction[]  // Relation to Transaction
 }

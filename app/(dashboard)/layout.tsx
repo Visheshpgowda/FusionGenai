@@ -1,5 +1,7 @@
 import Navabar from "@/components/navbar";
 import Sidebar from "@/components/sidebar";
+import { Toaster } from "@/components/ui/toaster";
+
 
 const DashboardLayout = async ({
     children,
@@ -16,6 +18,7 @@ const DashboardLayout = async ({
        <main className="md:pl-72">
         <Navabar/>
         {children}
+        <Toaster/>
        </main>
       </div>
      );

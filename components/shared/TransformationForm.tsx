@@ -27,6 +27,8 @@ import { CustomField } from "./CustomField";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { AspectRatioKey, debounce, deepMergeObjects } from "@/lib/utils";
+import MediaUploader from "./MediaUploader";
+import TransformedImage from "./TransformedImage";
 
 // Correct the form schema to ensure optional fields are marked properly
 // Adjust the form schema to handle optional fields properly
@@ -203,6 +205,33 @@ export function ProfileForm({
             )}
           </div>
         )}
+        <div className="medial-uploader-field">
+        <CustomField
+        control={form.control}
+        name="publicId"
+        className="flex size-full flex-col"
+        render={({ field }) => (
+        <MediaUploader
+        onValueChange={field.onChange}
+        setImage={setImage}
+        publicId={field.value}
+        type={type}
+        image={image}
+      />
+    )}
+  />
+
+      <TransformedImage
+         image={image}
+         type={type}
+         title={form.getValues().title}
+         isTransforming={isTransforming}
+         setIsTransforming={setIsTransforming}
+         transformationConfig={transformationConfig}
+        />
+       
+        </div>
+
         <div className="flex flex-col gap-4">
           <Button 
             type="button"

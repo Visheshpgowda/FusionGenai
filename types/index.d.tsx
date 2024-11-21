@@ -149,7 +149,7 @@ export interface TransformationFormProps {
   action: "Add" | "Update";
   userId: string;
   type: TransformationTypeKey;
-  creditBalance: string;
+  creditBalance: number;
   data?: IImage | null;
   config?: Transformations | null;
 }
@@ -163,3 +163,4 @@ export interface TransformedImageProps {
   hasDownload?: boolean;
   setIsTransforming?: React.Dispatch<React.SetStateAction<boolean>>;
 }
+
