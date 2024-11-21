@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 const font = Montserrat({ weight: '600', subsets: ['latin'] });
 
 export const LandingNavbar = () => {
-  const { isSignedIn } = useAuth();
+     const { isSignedIn } = useAuth();
 
   return (
     <nav className="p-4 bg-transparent flex items-center justify-between">
