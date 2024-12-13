@@ -38,9 +38,9 @@ export interface AddImageParams {
     config: any;
     secureURL: string;
     transformationURL: string;
-    aspectRatio: string | undefined;
-    prompt: string | undefined;
-    color: string | undefined;
+    aspectRatio: string;
+    prompt: string;
+    color: string;
   };
   userId: string;
   path: string;
@@ -132,11 +132,11 @@ export interface IImage {
   title: string;
   transformationType: string;
   publicId: string;
-  secureUrl: string;
+  secureURL: string;
   width: number;
   height: number;
   config: object;             // Represents JSON type
-  transformationUrl: string;
+  transformationURL: string;
   aspectRatio: string;
   color: string;
   prompt: string;

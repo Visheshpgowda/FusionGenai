@@ -53,14 +53,14 @@ model Image {
   title               String
   transformationType  String
   publicId            String
-  secureUrl           String
+  secureURL           String
   width               Int
   height              Int
   config              Json
-  transformationUrl   String
-  aspectRatio         String
-  color               String
-  prompt              String
+  transformationURL   String
+  aspectRatio         String?
+  color               String?
+  prompt              String? 
   author              User     @relation(fields: [authorId], references: [id])
   authorId            String   @db.ObjectId
   createdAt           DateTime @default(now())

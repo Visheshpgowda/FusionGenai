@@ -61,6 +61,8 @@ const routes=[
         icon: VideoIcon,
         href: '/videos',
       },
+      
+      
       {
         label: 'Settings',
         icon: Settings,

@@ -1,8 +1,12 @@
 'use client'
+
 import { ArrowRight, Code2Icon, CodeIcon, ImageIcon, Music, UploadIcon, VideoIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MessageSquare } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Collection } from "@/components/shared/Collections";
+import { SearchParamProps } from "@/types/index.d";
+import { getAllImages } from "@/lib/actions/image.actions";
 // import ImageIcon2 from "/assets/icons/image.svg";
 // import StarsIcon from "/assets/icons/stars.svg";
 // import ScanIcon from "/assets/icons/scan.svg";
@@ -110,10 +114,25 @@ const tools = [
     bgColor: "bg-orange-200", // Background color
   }
 ];
+import { useEffect, useState } from "react";
+// your imports
 
 const DashboardPage = () => {
+  const [images, setImages] = useState<any>(null);
   const router = useRouter();
-  
+  const searchParams = useSearchParams(); // Use this hook to access query params
+
+  const page = Number(searchParams?.get('page')) || 1;
+  const searchQuery = searchParams?.get('query') || "";
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      const result = await getAllImages({ page, searchQuery });
+      setImages(result);
+    };
+    fetchImages();
+  }, [page, searchQuery]);
+
   return (
     <div className="mb-20 space-y-4">
       {/* Sticky Header */}
@@ -128,42 +147,50 @@ const DashboardPage = () => {
 
       {/* Tools Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 px-4 md:px-20 lg:px-32 space-y-4 h-[60vh] overflow-y-auto">
-      {tools.map((tool) => (
-  <div
-    key={tool.href}
-    onClick={() => router.push(tool.href)}
-    className="p-4 border-black/5 flex items-center justify-between hover:shadow-lg hover:scale-105 hover:bg-gradient-to-r from-indigo-50 to-white transition cursor-pointer rounded-lg"
-  >
-    <div className="flex items-center gap-x-4">
-      <div className={cn("p-3 w-fit rounded-full shadow-sm", tool.bgColor)}>
-        {typeof tool.icon === "string" ? (
-          <img src={tool.icon} alt={tool.label} className="w-8 h-8" />
-        ) : (
-          <tool.icon className={cn("w-8 h-8", tool.color)} />
-        )}
-      </div>
-      <div className="font-semibold">
-        {tool.label}
-      </div>
-    </div>
-    <ArrowRight className="w-5 h-5" />
-  </div>
-))}
+        {tools.map((tool) => (
+          <div
+            key={tool.href}
+            onClick={() => router.push(tool.href)}
+            className="p-4 border-black/5 flex items-center justify-between hover:shadow-lg hover:scale-105 hover:bg-gradient-to-r from-indigo-50 to-white transition cursor-pointer rounded-lg"
+          >
+            <div className="flex items-center gap-x-4">
+              <div className={cn("p-3 w-fit rounded-full shadow-sm", tool.bgColor)}>
+                {typeof tool.icon === "string" ? (
+                  <img src={tool.icon} alt={tool.label} className="w-8 h-8" />
+                ) : (
+                  <tool.icon className={cn("w-8 h-8", tool.color)} />
+                )}
+              </div>
+              <div className="font-semibold">{tool.label}</div>
+            </div>
+            <ArrowRight className="w-5 h-5" />
+          </div>
+        ))}
       </div>
 
       {/* Call to Action Button */}
-      <div className="text-center mt-8">
-      <button className="px-6 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
-  <a 
-    href="https://medium.com/@RenderAnalytics/what-is-artificial-intelligence-and-how-does-it-work-for-beginners-5224aa0c472b" 
-    target="_blank" 
-    rel="noopener noreferrer"
-    className="block w-full h-full text-white text-center"
-  >
-    Learn More About AI
-  </a>
-</button>
+      
 
+      {/* Collection Section */}
+      <section className="sm:mt-12 mt-10">
+        <Collection
+          hasSearch={true}
+          images={images?.data}
+          totalPages={images?.totalPage}
+          page={page}
+        />
+      </section>
+      <div className="text-center mt-8">
+        <button className="px-6 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
+          <a
+            href="https://medium.com/@RenderAnalytics/what-is-artificial-intelligence-and-how-does-it-work-for-beginners-5224aa0c472b"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full h-full text-white text-center"
+          >
+            Learn More About AI
+          </a>
+        </button>
       </div>
     </div>
   );

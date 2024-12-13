@@ -1,6 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
-import OpenAI from "openai";
+
 import { GoogleGenerativeAI } from '@google/generative-ai';
 // import { ChatCompletionMessageParam } from "openai/resources/index.mjs";
 

@@ -83,21 +83,24 @@ export async function deleteUser(clerkId: string) {
 }
 
 // // UPDATE CREDITS
-// export async function updateCredits(userId: string, creditFee: number) {
-//   try {
-//     const updatedUserCredits = await prisma.user.update({
-//       where: {
-//         id: userId,
-//       },
-//       data: {
-//         creditBalance: {
-//           increment: creditFee,
-//         },
-//       },
-//     });
+export async function updateCredits(userId: string, creditFee: number) {
+  try {
+    const updatedUserCredits = await prisma.user.update({
+      where: {
+        id: userId,
+      },
+      data: {
+        creditBalance: {
+          increment: creditFee,
+        },
+      },
+    });
+    if(!updatedUserCredits){
+      throw new Error('User not found')
+    }
 
-//     return updatedUserCredits;
-//   } catch (error) {
-//     handleError(error);
-//   }
-// }
+    return updatedUserCredits;
+  } catch (error) {
+    handleError(error);
+  }
+}

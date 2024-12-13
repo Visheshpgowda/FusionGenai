@@ -6,6 +6,7 @@ import { ToasterProvider } from "@/components/toaster-provider";
 import { CrispProvider } from "@/components/crisp-provider";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
+import { Suspense } from "react";
 const IBM_PLEX = IBM_Plex_Sans({ subsets: ["latin"] ,
                               weight:['400','500','600','700'],
                               variable:'--font-ibm-plex'
@@ -25,7 +26,11 @@ export default function RootLayout({
     <ClerkProvider>
     <CrispProvider/>
     <html lang="en">
-      <body className={cn("font-IBMPlex antialiased",IBM_PLEX.variable)}>{children}</body>
+      <body className={cn("font-IBMPlex antialiased",IBM_PLEX.variable)}>
+        
+        <Suspense>
+        {children}
+        </Suspense></body>
     </html>
   
     </ClerkProvider>
