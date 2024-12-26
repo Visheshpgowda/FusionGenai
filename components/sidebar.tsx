@@ -68,6 +68,11 @@ const routes=[
         icon: Settings,
         href: '/settings',
       },
+      {
+        label: 'purchase-credits',
+        icon: Settings,
+        href: '/credit',
+      },
 ]
 
 

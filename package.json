@@ -29,7 +29,7 @@
     "crisp-sdk-web": "^1.0.22",
     "dayjs": "^1.11.12",
     "filesize": "^10.1.4",
-    "framer-motion": "^11.5.4",
+    "framer-motion": "^11.15.0",
     "lucide-react": "^0.359.0",
     "next": "^15.0.3",
     "next-cloudinary": "^6.10.0",
@@ -51,6 +51,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@svgr/webpack": "^8.1.0",
     "@types/next": "^9.0.0",
     "@types/node": "^20.16.15",
     "@types/qs": "^6.9.17",

@@ -14,6 +14,10 @@ const nextConfig = {
       ...config.resolve.fallback,
       fs: false, // Prevent Webpack from bundling Node.js fs module
     };
+    config.module.rules.push({
+      test: /\.svg$/,
+      use: ['@svgr/webpack'],
+    });
     return config;
   },
 };

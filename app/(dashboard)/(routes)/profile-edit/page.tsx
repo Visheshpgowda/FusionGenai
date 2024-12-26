@@ -1,92 +1,72 @@
-"use client";
+import { auth } from "@clerk/nextjs/server";
+import Image from "next/image";
+import { redirect } from "next/navigation";
 
-import { User, Mail, Phone, Save } from "lucide-react";
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { Collection } from "@/components/shared/Collections";
+import Header from "@/components/shared/Header";
+import { getUserImages } from "@/lib/actions/image.actions";
+import { getUserById } from "@/lib/actions/user.actions";
+import { SearchParamProps } from "@/types/index.d";
+import { ReactElement } from "react";
+type Props = {
+  params: Promise<{ type: string }>
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
 
-const ProfileEditPage = () => {
-  const [profile, setProfile] = useState({
-    name: "John Doe",
-    email: "johndoe@example.com",
-    phone: "+1234567890",
-  });
+const Profile = async ({ params, searchParams }: Props): Promise<ReactElement> => {
+  const searchParamsResolved = await searchParams;
+  const page = Number(searchParamsResolved?.page) || 1;
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setProfile({ ...profile, [name]: value });
-  };
+  const { userId, redirectToSignIn } = await auth();
+    
+  if (!userId) return redirectToSignIn();
 
-  const handleSave = () => {
-    // Save profile changes
-    console.log("Profile updated:", profile);
-  };
+  const user = await getUserById(userId);
+  const images = await getUserImages({ page, userId: user?.id || "" });
 
   return (
-    <motion.div
-      className="min-h-screen flex flex-col items-center justify-center bg-gray-50"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      <motion.div
-        className="max-w-4xl w-full px-6 lg:px-12 py-6 bg-white rounded-lg shadow-lg"
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7 }}
-      >
-        <div className="flex items-center mb-6">
-          <User className="w-12 h-12 text-blue-500" />
-          <h1 className="ml-4 text-2xl font-bold text-gray-700">Edit Profile</h1>
+    <>
+      <Header title="Profile" />
+
+      <section className="profile">
+        <div className="profile-balance">
+          <p className="p-14-medium md:p-16-medium">CREDITS AVAILABLE</p>
+          <div className="mt-4 flex items-center gap-4">
+            <Image
+              src="/assets/icons/coins.svg"
+              alt="coins"
+              width={50}
+              height={50}
+              className="size-9 md:size-12"
+            />
+            <h2 className="h2-bold text-dark-600">{user?.creditBalance}</h2>
+          </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="flex flex-col">
-            <label className="text-white-600" htmlFor="name">Name</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={profile.name}
-              onChange={handleInputChange}
-              className="mt-1 p-2 border border-gray-300 rounded text-white"
+        <div className="profile-image-manipulation">
+          <p className="p-14-medium md:p-16-medium">IMAGE MANIPULATION DONE</p>
+          <div className="mt-4 flex items-center gap-4">
+            <Image
+              src="/assets/icons/photo.svg"
+              alt="coins"
+              width={50}
+              height={50}
+              className="size-9 md:size-12"
             />
+            <h2 className="h2-bold text-dark-600">{images?.data.length}</h2>
           </div>
-
-          <div className="flex flex-col">
-            <label className="text-gray-600" htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={profile.email}
-              onChange={handleInputChange}
-              className="mt-1 p-2 border border-gray-300 rounded text-white"
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <label className="text-gray-600" htmlFor="phone">Phone</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              value={profile.phone}
-              onChange={handleInputChange}
-              className="mt-1 p-2 border border-gray-300 rounded text-white"
-            />
-          </div>
-
-          <button
-            onClick={handleSave}
-            className="mt-6 bg-blue-500 text-white px-6 py-2 rounded-md flex items-center space-x-2 hover:bg-blue-600"
-          >
-            <Save className="w-5 h-5" />
-            <span>Save Changes</span>
-          </button>
         </div>
-      </motion.div>
-    </motion.div>
+      </section>
+
+      <section className="mt-8 md:mt-14">
+        <Collection
+          images={images?.data}
+          totalPages={images?.totalPages}
+          page={page}
+        />
+      </section>
+    </>
   );
 };
 
-export default ProfileEditPage;
+export default Profile;

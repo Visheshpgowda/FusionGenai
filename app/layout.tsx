@@ -7,6 +7,8 @@ import { CrispProvider } from "@/components/crisp-provider";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
 import { Suspense } from "react";
+
+import { twMerge } from "tailwind-merge";
 const IBM_PLEX = IBM_Plex_Sans({ subsets: ["latin"] ,
                               weight:['400','500','600','700'],
                               variable:'--font-ibm-plex'
