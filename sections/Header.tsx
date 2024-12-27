@@ -1,3 +1,5 @@
+"use client"
+
 import ArrowRight from "@/assets/arrow-right.svg";
 import Logo from "@/assets/logosaas.png";
 import MenuIcon from "@/assets/menu.svg";
@@ -6,7 +8,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const Header = () => {
-  
+  const {isSignedIn} = useAuth();
+
   return (
     <header className="sticky top-0 backdrop-blur-sm z-20">
       <div className="flex justify-center items-center py-3 bg-black text-white text-sm gap-3">
@@ -27,12 +30,15 @@ export const Header = () => {
             <MenuIcon className="h-5 w-5 md:hidden" />
 
             <nav className="hidden md:flex gap-6 text-black  items-center">
+            
               <a href="#" className="hover:text-blue-700">About</a>
               <a href="#" className="hover:text-blue-700">Features</a>
               <a href="#" className="hover:text-blue-700">Customers</a>
               <a href="#" className="hover:text-blue-700">Updates</a>
               <a href="#" className="hover:text-blue-700">Help</a>
+              <Link href={isSignedIn ? "/dashboard" : "/sign-up"}>
               <button className="bg-black text-white px-4 py-2 rounded-lg font-medium inline-flex align-items justify-center tracking-tight">Get for free</button>
+              </Link>
             </nav>
 
           </div>

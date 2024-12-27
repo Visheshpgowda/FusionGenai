@@ -1,17 +1,31 @@
-import { LandingContent } from "@/components/Landing-content"
-import { LandingHero } from "@/components/Landing-hero"
-import { LandingNavbar } from "@/components/Landing-navbar"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
 
+import { CallToAction } from '@/sections/CallToAction'
+import { FAQs } from '@/sections/FAQ'
+import { Footer } from '@/sections/Footer'
+import { Header } from '@/sections/Header'
+import { Hero } from '@/sections/Hero'
+import { LogoTicker } from '@/sections/LogoTicker'
+import { Pricing } from '@/sections/Pricing'
+import { ProductShowcase } from '@/sections/ProductShowcase'
+import { Testimonials } from '@/sections/Testimonials'
+import React from 'react'
 
 function Landingpage() {
   return (
-    <div className="h-full">
-       <LandingNavbar/>
-       <LandingHero/>
-       <LandingContent/>
-    </div>
+    <>
+    <Header/>
+    <Hero/>
+    <LogoTicker/>
+    <ProductShowcase/>
+    <Pricing/>
+    <Testimonials/>
+    
+    <CallToAction/>
+    <FAQs/>
+    <Footer/>
+    
+    </>
+    
   )
 }
 
