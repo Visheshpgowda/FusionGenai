@@ -16,6 +16,13 @@ import { getAllImages } from "@/lib/actions/image.actions";
 // import BagIcon from "/assets/icons/bag.svg";
 const tools = [
   {
+    label: "Text-extractor",
+    icon: Code2Icon,
+    color: 'text-blue-700',
+    bgColor: "bg-blue-700/10",
+    href: "/text"
+  },
+  {
     label: "Conversation",
     icon: MessageSquare,
     color: 'text-violet-500',
