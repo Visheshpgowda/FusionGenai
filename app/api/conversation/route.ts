@@ -86,7 +86,7 @@ export async function POST(req: Request) {
     const prompt = [instructionMessage.content, ...messages.map((msg: { content: string }) => msg.content)].join('\n\n');
 
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
     const result = await model.generateContent(prompt);
     const response = result.response;
     const code = response.text();
