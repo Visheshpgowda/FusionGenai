@@ -27,14 +27,9 @@ export async function POST(req: Request) {
         return new NextResponse("Messages are required", { status: 400 });
       }
   
-      const response = await replicate.run(
-        "anotherjesse/zeroscope-v2-xl:71996d331e8ede8ef7bd76eba9fae076d31792e4ddf4ad057779b443d6aea62f",
-        {
-          input: {
-            prompt,
-          }
-        }
-      );
+      const response = await replicate.run("wavespeedai/wan-2.1-t2v-480p", {
+    input: { prompt },
+  });
   
       
       
