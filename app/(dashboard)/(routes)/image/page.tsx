@@ -34,24 +34,52 @@ const Imagepage=()=>{
     const [photos, setPhotos] = useState<string[]>([]);
     const isLoading=form.formState.isSubmitting;
 
-    const onSubmit=async(values:z.infer<typeof formSchema>)=>{
-       try{ setPhotos([]);
+    // const onSubmit=async(values:z.infer<typeof formSchema>)=>{
+    //    try{ setPhotos([]);
        
 
-        const response = await axios.post('/api/image', values);
+    //     const response = await axios.post('/api/image', values);
   
-        const urls = response.data.map((image: { url: string }) => image.url);
+    //     const urls = response.data.imageUrl.map((image: {final_result: string }) => image.final_result);
   
-        setPhotos(urls);
+    //     setPhotos(urls);
         
-       }catch(error:any)
-       {
-           toast.error("something went wrong");
-           console.log(error);
-       }finally{
-            router.refresh();
-       }
+    //    }catch(error:any)
+    //    {
+    //        toast.error("something went wrong");
+    //        console.log(error);
+    //    }finally{
+    //         router.refresh();
+    //    }
+    // }
+
+ const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  try {
+    setPhotos([]);
+    const response = await axios.post('/api/image', values);
+
+    console.log("response.data", response.data); // Debugging
+
+    const finalResult = response?.data?.imageUrl?.final_result;
+
+    if (!Array.isArray(finalResult)) {
+      toast.error("Invalid image response");
+      return;
     }
+
+    const urls = finalResult.map((image: { origin: string }) => image.origin);
+    setPhotos(urls);
+
+  } catch (error: any) {
+    toast.error("Something went wrong");
+    console.error(error);
+  } finally {
+    router.refresh();
+  }
+};
+
+
+
     
     return(
         

@@ -85,7 +85,7 @@ export  async function POST(req: Request) {
       return new NextResponse("Messages are required", { status: 400 });
     }
 
-    console.log("Messages:", messages);
+    
 
     const prompt = [instructionMessage.content, ...messages.map((msg: { content: string }) => msg.content)].join('\n\n');
 

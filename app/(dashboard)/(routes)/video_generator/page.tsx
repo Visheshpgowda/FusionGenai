@@ -285,7 +285,7 @@ for (const item of validScript) {
 
   return (
     <div className="p-8 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6">Text-to-Video Generator (No Hook)</h1>
+      <h1 className="text-3xl font-bold mb-6">Text-to-Video Generator</h1>
 
       <input
         type="text"
