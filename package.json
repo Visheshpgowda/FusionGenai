@@ -41,7 +41,7 @@
     "franc": "^6.2.0",
     "json2video-sdk": "^2.0.4",
     "lucide-react": "^0.359.0",
-    "next": "^15.0.3",
+    "next": "15.0.7",
     "next-cloudinary": "^6.10.0",
     "ocrad.js": "^0.0.1",
     "openai": "^4.76.3",
